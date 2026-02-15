@@ -1,88 +1,139 @@
-/* INTENTIONAL CSS PERFORMANCE ISSUES:
-   - Complex, deeply nested selectors
-   - No use of CSS variables or optimization
-   - Overly specific selectors that slow down rendering
+/* FIX: Simplified CSS selectors for better performance
+   - Reduced selector specificity
+   - Added CSS variables
+   - Removed deeply nested selectors
 */
 
-.container .main-wrapper .content-area .dashboard-wrapper .hero-section .hero-content .hero-image-container .hero-image {
-    width: 100%;
-    display: block;
+:root {
+    --primary-blue: #3498db;
+    --light-blue: #5dade2;
+    --border-light: #ecf0f1;
+    --border-dark: #3a3a3a;
+    --bg-white: #ffffff;
+    --bg-light: #f8f9fa;
+    --bg-dark: #1e1e1e;
+    --bg-darker: #2a2a2a;
+    --text-dark: #000000;
+    --text-light: #e0e0e0;
+    --text-gray: #7f8c8d;
 }
 
-.container .main-wrapper .content-area .dashboard-wrapper .search-section .search-container .search-input-wrapper .search-input {
+.hero-image {
+    width: 100%;
+    display: block;
+    height: auto;
+}
+
+.search-input {
     padding: 12px 20px;
     font-size: 16px;
-    border: 2px solid #3498db;
+    border: 2px solid var(--primary-blue);
     border-radius: 8px;
     width: 100%;
     box-sizing: border-box;
     background-color: rgba(255, 255, 255, 0.9);
-    color: #000000;
+    color: var(--text-dark);
 }
 
 /* Dark mode support for search input */
 @media (prefers-color-scheme: dark) {
-    .container .main-wrapper .content-area .dashboard-wrapper .search-section .search-container .search-input-wrapper .search-input {
+    .search-input {
         background-color: rgba(30, 30, 30, 0.9);
-        color: #ffffff;
-        border-color: #5dade2;
+        color: var(--text-light);
+        border-color: var(--light-blue);
     }
 
-    .container .main-wrapper .content-area .dashboard-wrapper .search-section .search-container .search-input-wrapper .search-input::placeholder {
+    .search-input::placeholder {
         color: #aaaaaa;
     }
 }
 
-.container .main-wrapper .content-area .dashboard-wrapper .list-section .list-container .list-wrapper .list-item {
+.list-item {
     padding: 15px;
-    border-bottom: 1px solid #ecf0f1;
-    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--bg-white);
     transition: background-color 0.3s ease;
-    color: #000000;
+    color: var(--text-dark);
 }
 
-.container .main-wrapper .content-area .dashboard-wrapper .list-section .list-container .list-wrapper .list-item:hover {
-    background-color: #f8f9fa;
+.list-item:hover {
+    background-color: var(--bg-light);
 }
 
 /* Dark mode support for list items */
 @media (prefers-color-scheme: dark) {
-    .container .main-wrapper .content-area .dashboard-wrapper .list-section .list-container .list-wrapper .list-item {
-        background-color: #1e1e1e;
-        border-bottom: 1px solid #3a3a3a;
-        color: #e0e0e0;
+    .list-item {
+        background-color: var(--bg-dark);
+        border-bottom: 1px solid var(--border-dark);
+        color: var(--text-light);
     }
 
-    .container .main-wrapper .content-area .dashboard-wrapper .list-section .list-container .list-wrapper .list-item:hover {
-        background-color: #2a2a2a;
+    .list-item:hover {
+        background-color: var(--bg-darker);
     }
 }
 
-.container .main-wrapper .content-area .dashboard-wrapper .ad-banner-section .ad-banner-container .ad-banner-content {
+.ad-banner-content {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
     padding: 30px;
     text-align: center;
     font-size: 24px;
     font-weight: bold;
-    /* INTENTIONAL CLS ERROR: No height reserved */
 }
 
-.container .main-wrapper .content-area .dashboard-wrapper .comments-section .comments-container .comments-wrapper .comment-item {
+/* FIX: Placeholder for ad banner to reserve space */
+.ad-banner-placeholder {
+    min-height: 100px;
+}
+
+.comment-item {
     padding: 20px;
     border: 1px solid #e0e0e0;
     margin-bottom: 15px;
     border-radius: 8px;
     background-color: #fafafa;
-    color: #000000;
+    color: var(--text-dark);
 }
 
-/* Dark mode support for comments */
+/* FIX: Skeleton loader styles */
+.comment-item.skeleton {
+    background-color: #f0f0f0;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton-line {
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Dark mode support for comments and skeleton */
 @media (prefers-color-scheme: dark) {
-    .container .main-wrapper .content-area .dashboard-wrapper .comments-section .comments-container .comments-wrapper .comment-item {
+    .comment-item {
+        background-color: var(--bg-darker);
+        border-color: var(--border-dark);
+        color: var(--text-light);
+    }
+
+    .comment-item.skeleton {
         background-color: #2a2a2a;
-        border-color: #3a3a3a;
-        color: #e0e0e0;
+    }
+
+    .skeleton-line {
+        background-color: #3a3a3a;
     }
 }
 
@@ -93,15 +144,15 @@ body {
         sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #ffffff;
-    color: #000000;
+    background-color: var(--bg-white);
+    color: var(--text-dark);
 }
 
 /* Dark mode support for body */
 @media (prefers-color-scheme: dark) {
     body {
         background-color: #121212;
-        color: #e0e0e0;
+        color: var(--text-light);
     }
 }
 
@@ -123,7 +174,7 @@ h3 {
     h1,
     h2,
     h3 {
-        color: #5dade2;
+        color: var(--light-blue);
     }
 }
 
@@ -131,7 +182,7 @@ h3 {
     text-align: center;
     padding: 40px;
     font-size: 18px;
-    color: #7f8c8d;
+    color: var(--text-gray);
 }
 
 /* Dark mode support for loading text */

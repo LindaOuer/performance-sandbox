@@ -1,8 +1,25 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback, useMemo, memo } from 'react'
 import './App.css'
 
-// INTENTIONAL PERFORMANCE ERROR: No React.memo, no optimization
-function Hero() {
+// FIX: Debounce utility function
+function useDebounce(value, delay) {
+  const [debouncedValue, setDebouncedValue] = useState(value)
+  
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedValue(value)
+    }, delay)
+    
+    return () => {
+      clearTimeout(handler)
+    }
+  }, [value, delay])
+  
+  return debouncedValue
+}
+
+// FIX: Added React.memo to prevent unnecessary re-renders
+const Hero = memo(function Hero() {
   return (
     <div className="container">
       <div className="main-wrapper">
@@ -11,12 +28,13 @@ function Hero() {
             <div className="hero-section">
               <div className="hero-content">
                 <div className="hero-image-container">
-                  {/* INTENTIONAL LCP ERROR: Large image without width/height attributes */}
+                  {/* FIX: Added width and height attributes to prevent layout shift */}
                   <img 
                     src="/hero-image.png" 
                     alt="Hero" 
                     className="hero-image"
-                    // Missing width and height attributes causes layout shift
+                    width="1200"
+                    height="600"
                   />
                 </div>
               </div>
@@ -26,25 +44,22 @@ function Hero() {
       </div>
     </div>
   )
-}
+})
 
-// INTENTIONAL INP ERROR: Heavy computation on every keystroke
-function SearchFilter({ onSearch }) {
+// FIX: Removed blocking operation and added debouncing
+const SearchFilter = memo(function SearchFilter({ onSearch }) {
   const [searchTerm, setSearchTerm] = useState('')
+  const debouncedSearchTerm = useDebounce(searchTerm, 300)
 
-  const handleChange = (e) => {
-    const value = e.target.value
-    setSearchTerm(value)
-    
-    // INTENTIONAL BLOCKING OPERATION: Block main thread for 400ms+
-    const start = Date.now()
-    while (Date.now() - start < 400) {
-      // Busy waiting blocks the UI
-      Math.random()
-    }
-    
-    onSearch(value)
-  }
+  // FIX: Use useCallback to memoize the handler
+  const handleChange = useCallback((e) => {
+    setSearchTerm(e.target.value)
+  }, [])
+  
+  // FIX: Only call onSearch when debounced value changes
+  useEffect(() => {
+    onSearch(debouncedSearchTerm)
+  }, [debouncedSearchTerm, onSearch])
 
   return (
     <div className="container">
@@ -69,13 +84,16 @@ function SearchFilter({ onSearch }) {
       </div>
     </div>
   )
-}
+})
 
-// INTENTIONAL INP ERROR: No optimization - all 1000 items re-render on every state change
-function LargeList({ items, searchTerm }) {
-  // Filter items based on search
-  const filteredItems = items.filter(item => 
-    item.name.toLowerCase().includes(searchTerm.toLowerCase())
+// FIX: Added React.memo and useMemo for optimization
+const LargeList = memo(function LargeList({ items, searchTerm }) {
+  // FIX: Use useMemo to avoid recalculating on every render
+  const filteredItems = useMemo(() => 
+    items.filter(item => 
+      item.name.toLowerCase().includes(searchTerm.toLowerCase())
+    ),
+    [items, searchTerm]
   )
 
   return (
@@ -103,20 +121,21 @@ function LargeList({ items, searchTerm }) {
       </div>
     </div>
   )
-}
+})
 
-// INTENTIONAL CLS ERROR: Ad banner injected after delay
-function AdBanner() {
+// FIX: Reserve space to prevent layout shift
+const AdBanner = memo(function AdBanner() {
   const [showAd, setShowAd] = useState(false)
 
   useEffect(() => {
-    // INTENTIONAL CLS ERROR: Show ad after 3 seconds without reserved space
+    // FIX: Show ad after 3 seconds (still delayed, but space is reserved)
     setTimeout(() => {
       setShowAd(true)
     }, 3000)
   }, [])
 
-  if (!showAd) return null
+  // FIX: Always render container to reserve space
+  if (!showAd) return <div className="ad-banner-placeholder" style={{ minHeight: '100px' }} />
 
   return (
     <div className="container">
@@ -135,15 +154,15 @@ function AdBanner() {
       </div>
     </div>
   )
-}
+})
 
-// INTENTIONAL CLS ERROR: Dynamic content loading
-function Comments() {
+// FIX: Added skeleton loader to prevent layout shift
+const Comments = memo(function Comments() {
   const [comments, setComments] = useState([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    // INTENTIONAL CLS ERROR: Load comments after delay without skeleton
+    // FIX: Load comments after delay (still async, but with skeleton)
     setTimeout(() => {
       setComments([
         { user: 'John Doe', text: 'Great analysis! This is very helpful.' },
@@ -154,6 +173,14 @@ function Comments() {
       setLoading(false)
     }, 2000)
   }, [])
+  
+  // FIX: Skeleton loader with reserved space
+  const SkeletonComment = () => (
+    <div className="comment-item skeleton">
+      <div className="skeleton-line" style={{ width: '30%', height: '16px', marginBottom: '8px' }}></div>
+      <div className="skeleton-line" style={{ width: '100%', height: '14px' }}></div>
+    </div>
+  )
 
   return (
     <div className="container">
@@ -165,7 +192,13 @@ function Comments() {
                 <h2>Comments</h2>
                 <div className="comments-wrapper">
                   {loading ? (
-                    <div className="loading">Loading comments...</div>
+                    // FIX: Show skeleton loaders to reserve space
+                    <>
+                      <SkeletonComment />
+                      <SkeletonComment />
+                      <SkeletonComment />
+                      <SkeletonComment />
+                    </>
                   ) : (
                     comments.map((comment, index) => (
                       <div key={index} className="comment-item">
@@ -182,11 +215,16 @@ function Comments() {
       </div>
     </div>
   )
-}
+})
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('')
   const [items, setItems] = useState([])
+  
+  // FIX: Memoize the search handler
+  const handleSearch = useCallback((term) => {
+    setSearchTerm(term)
+  }, [])
 
   useEffect(() => {
     // Generate 1000 mock items for the list
@@ -206,7 +244,7 @@ function App() {
       <h1>Performance Education Sandbox</h1>
       <Hero />
       <AdBanner />
-      <SearchFilter onSearch={setSearchTerm} />
+      <SearchFilter onSearch={handleSearch} />
       <LargeList items={items} searchTerm={searchTerm} />
       <Comments />
     </div>

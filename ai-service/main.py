@@ -4,27 +4,30 @@ import random
 
 app = FastAPI()
 
-# INTENTIONAL PERFORMANCE BOTTLENECK: 
-# The "model" should be loaded once at startup, but here we will 
-# simulate loading it inside the route handler for every single request.
+# FIX: Load model once at startup instead of on every request
+heavy_model = None
 
 def load_heavy_model():
     """Simulates loading a heavy AI model"""
     print("Loading heavy model...")
-    time.sleep(2) # Simulate 2 seconds of loading time
+    time.sleep(2)  # Simulate 2 seconds of loading time
     print("Model loaded.")
     return "Heavy Model Instance"
 
+@app.on_event("startup")
+async def startup_event():
+    """Load model when the application starts"""
+    global heavy_model
+    heavy_model = load_heavy_model()
+
 @app.post("/analyze")
 async def analyze_data(request: Request):
-    # Intentional Error: Re-loading the model on every request
-    model = load_heavy_model()
-    
+    # FIX: Reuse the pre-loaded model instead of loading it again
     data = await request.json()
     
     # Simulate processing
     result = {
-        "analysis": f"Processed {len(str(data))} bytes with {model}",
+        "analysis": f"Processed {len(str(data))} bytes with {heavy_model}",
         "score": random.random(),
         "sentiment": random.choice(["Positive", "Negative", "Neutral"])
     }

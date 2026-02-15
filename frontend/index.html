@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Performance Education Sandbox</title>
+    
+    <!-- INTENTIONAL LCP ERROR: Blocking scripts in head without defer/async -->
+    <script>
+      // Heavy blocking script 1
+      function heavyOperation1() {
+        const start = Date.now();
+        while (Date.now() - start < 300) {
+          Math.random();
+        }
+      }
+      heavyOperation1();
+    </script>
+    
+    <script>
+      // Heavy blocking script 2
+      function heavyOperation2() {
+        const start = Date.now();
+        let result = 0;
+        for (let i = 0; i < 10000000; i++) {
+          result += Math.sqrt(i);
+        }
+        return result;
+      }
+      heavyOperation2();
+    </script>
+    
+    <script>
+      // Heavy blocking script 3
+      function heavyOperation3() {
+        const arr = [];
+        for (let i = 0; i < 100000; i++) {
+          arr.push({ id: i, value: Math.random() * 1000 });
+        }
+        arr.sort((a, b) => b.value - a.value);
+      }
+      heavyOperation3();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

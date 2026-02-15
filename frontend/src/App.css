@@ -1,0 +1,142 @@
+/* INTENTIONAL CSS PERFORMANCE ISSUES:
+   - Complex, deeply nested selectors
+   - No use of CSS variables or optimization
+   - Overly specific selectors that slow down rendering
+*/
+
+.container .main-wrapper .content-area .dashboard-wrapper .hero-section .hero-content .hero-image-container .hero-image {
+    width: 100%;
+    display: block;
+}
+
+.container .main-wrapper .content-area .dashboard-wrapper .search-section .search-container .search-input-wrapper .search-input {
+    padding: 12px 20px;
+    font-size: 16px;
+    border: 2px solid #3498db;
+    border-radius: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #000000;
+}
+
+/* Dark mode support for search input */
+@media (prefers-color-scheme: dark) {
+    .container .main-wrapper .content-area .dashboard-wrapper .search-section .search-container .search-input-wrapper .search-input {
+        background-color: rgba(30, 30, 30, 0.9);
+        color: #ffffff;
+        border-color: #5dade2;
+    }
+
+    .container .main-wrapper .content-area .dashboard-wrapper .search-section .search-container .search-input-wrapper .search-input::placeholder {
+        color: #aaaaaa;
+    }
+}
+
+.container .main-wrapper .content-area .dashboard-wrapper .list-section .list-container .list-wrapper .list-item {
+    padding: 15px;
+    border-bottom: 1px solid #ecf0f1;
+    background-color: #ffffff;
+    transition: background-color 0.3s ease;
+    color: #000000;
+}
+
+.container .main-wrapper .content-area .dashboard-wrapper .list-section .list-container .list-wrapper .list-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* Dark mode support for list items */
+@media (prefers-color-scheme: dark) {
+    .container .main-wrapper .content-area .dashboard-wrapper .list-section .list-container .list-wrapper .list-item {
+        background-color: #1e1e1e;
+        border-bottom: 1px solid #3a3a3a;
+        color: #e0e0e0;
+    }
+
+    .container .main-wrapper .content-area .dashboard-wrapper .list-section .list-container .list-wrapper .list-item:hover {
+        background-color: #2a2a2a;
+    }
+}
+
+.container .main-wrapper .content-area .dashboard-wrapper .ad-banner-section .ad-banner-container .ad-banner-content {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    /* INTENTIONAL CLS ERROR: No height reserved */
+}
+
+.container .main-wrapper .content-area .dashboard-wrapper .comments-section .comments-container .comments-wrapper .comment-item {
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background-color: #fafafa;
+    color: #000000;
+}
+
+/* Dark mode support for comments */
+@media (prefers-color-scheme: dark) {
+    .container .main-wrapper .content-area .dashboard-wrapper .comments-section .comments-container .comments-wrapper .comment-item {
+        background-color: #2a2a2a;
+        border-color: #3a3a3a;
+        color: #e0e0e0;
+    }
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* Dark mode support for body */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+        color: #e0e0e0;
+    }
+}
+
+.app-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1,
+h2,
+h3 {
+    color: #2c3e50;
+}
+
+/* Dark mode support for headings */
+@media (prefers-color-scheme: dark) {
+
+    h1,
+    h2,
+    h3 {
+        color: #5dade2;
+    }
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    color: #7f8c8d;
+}
+
+/* Dark mode support for loading text */
+@media (prefers-color-scheme: dark) {
+    .loading {
+        color: #aaaaaa;
+    }
+}

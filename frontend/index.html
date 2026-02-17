@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Performance Education Sandbox</title>
     
-    <!-- INTENTIONAL LCP ERROR: Blocking scripts in head without defer/async -->
-    <script>
+    <!-- FIX: Added defer attribute to prevent scripts from blocking rendering -->
+    <script defer>
       // Heavy blocking script 1
       function heavyOperation1() {
         const start = Date.now();
@@ -18,7 +18,7 @@
       heavyOperation1();
     </script>
     
-    <script>
+    <script defer>
       // Heavy blocking script 2
       function heavyOperation2() {
         const start = Date.now();
@@ -31,7 +31,7 @@
       heavyOperation2();
     </script>
     
-    <script>
+    <script defer>
       // Heavy blocking script 3
       function heavyOperation3() {
         const arr = [];

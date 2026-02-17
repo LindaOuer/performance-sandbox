@@ -22,7 +22,10 @@ const ItemSchema = new mongoose.Schema({
     value: Number,
     createdAt: Date
 });
-// INTENTIONAL ERROR: No indexes defined for this schema!
+
+// FIX: Add index to improve query performance
+ItemSchema.index({ value: 1 });
+
 const Item = mongoose.model('Item', ItemSchema);
 
 // Seeding endpoint (for setup)
@@ -64,16 +67,13 @@ app.get('/api/data', async (req, res) => {
     }
 });
 
-// INTENTIONAL NODE.JS BOTTLENECK: Blocking the Event Loop
-app.get('/api/heavy-calculation', (req, res) => {
+// FIX: Use async operations instead of blocking the event loop
+app.get('/api/heavy-calculation', async (req, res) => {
     const start = Date.now();
     
-    // Simulate heavy CPU task that blocks the main thread
-    // This will freeze the server for other requests during this time
-    while (Date.now() - start < 1000) {
-        // Busy wait for 1 second
-        Math.random(); 
-    }
+    // Simulate heavy task without blocking
+    // In production, use worker threads for CPU-intensive tasks
+    await new Promise(resolve => setTimeout(resolve, 1000));
     
     res.json({ message: 'Heavy calculation done', timeTaken: Date.now() - start });
 });

@@ -132,7 +132,9 @@ Before running this project, ensure you have installed:
 ### Step 1: Clone/Navigate to the Project Directory
 
 ```bash
-cd "/home/linda/Documents/Esprit/2025-2026/Performance Workshop/performance-sandbox"
+git clone https://github.com/LindaOuer/performance-sandbox.git
+
+cd performance-sandbox
 ```
 
 ### Step 2: Start MongoDB
@@ -155,7 +157,7 @@ Open a new terminal:
 
 ```bash
 # Navigate to backend directory
-cd "/home/linda/Documents/Esprit/2025-2026/Performance Workshop/performance-sandbox/backend"
+cd backend
 
 # Install dependencies (if not already done)
 npm install
@@ -191,7 +193,7 @@ Open a new terminal:
 
 ```bash
 # Navigate to AI service directory
-cd "/home/linda/Documents/Esprit/2025-2026/Performance Workshop/performance-sandbox/ai-service"
+cd ai-service
 
 # Create virtual environment
 python3 -m venv venv
@@ -218,7 +220,7 @@ Open a new terminal:
 
 ```bash
 # Navigate to frontend directory
-cd "/home/linda/Documents/Esprit/2025-2026/Performance Workshop/performance-sandbox/frontend"
+cd frontend
 
 # Install dependencies (if not already done)
 npm install
